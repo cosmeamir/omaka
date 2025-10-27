@@ -12,13 +12,13 @@ export function Header() {
         </Link>
         <nav className="flex items-center gap-3">
           <Button asChild variant="ghost" className="hidden md:flex">
-            <Link href="/builder">Criar néon</Link>
+            <Link href="#como-funciona">Como funciona</Link>
           </Button>
           <Button asChild variant="ghost" className="hidden md:flex">
-            <Link href="/cart">Carrinho</Link>
+            <Link href="#exemplos">Exemplos</Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <Link href="/admin">Admin</Link>
+            <Link href="/builder">Abrir o construtor</Link>
           </Button>
           <ThemeToggle />
         </nav>

@@ -1,63 +1,44 @@
-# Omaka Neon Studio
+# Omaka Neon Studio (versão estática)
 
-Construtor de néons personalizado com Next.js 14, Tailwind, Prisma e Stripe.
+Construtor de néons em Next.js preparado para exportação estática (`next export`). Todo o cálculo de
+preço, seleção de fontes, cores e mockups acontece no lado do cliente, permitindo alojamento em
+plano partilhado Hostinger (ou qualquer serviço de hosting estático).
 
 ## Stack
 
 - Next.js 14 (App Router) + TypeScript
-- Tailwind CSS + componentes shadcn/ui
-- Prisma ORM com PostgreSQL (SQLite em desenvolvimento)
-- NextAuth com email/magic link
-- Stripe Checkout (modo teste)
-- Upload local/UploadThing-ready
-- Resend/Nodemailer para envio de orçamentos
+- Tailwind CSS + componentes próprios
+- Zustand para estado do construtor
+- Zod para validação do motor de preços
+- Framer Motion para animações do néon
 
 ## Requisitos
 
 - Node.js 18+
-- Base de dados PostgreSQL (ou SQLite em desenvolvimento)
 
-## Setup
+## Desenvolvimento
 
 ```bash
 npm install
-cp .env.example .env
-# ajustar variáveis (Stripe, email, base de dados)
-```
-
-### Base de dados
-
-Para desenvolvimento rápido podes usar SQLite:
-
-```bash
-export DATABASE_PROVIDER="sqlite"
-export DATABASE_URL="file:./dev.db"
-npm run db:push
-npm run db:seed
-```
-
-Em produção recomenda-se PostgreSQL.
-
-### Desenvolvimento
-
-```bash
 npm run dev
 ```
 
-### Build
+## Build estático
 
 ```bash
-npm run build
-npm run start
+npm run export
 ```
 
-### Testes
+Os ficheiros estáticos ficam na pasta `out/`. Para publicar no Hostinger partilhado basta enviar o
+conteúdo dessa pasta para o `public_html` (por FTP ou gestor de ficheiros). A app não depende de
+variáveis de ambiente ou base de dados.
 
-Há um teste de unidade para o motor de preços:
+## Estrutura
 
-```bash
-npm run test
-```
+- `src/app` — rotas App Router (marketing, builder, páginas estáticas)
+- `src/components` — componentes do construtor e UI
+- `src/lib` — utilitários, dados estáticos e motor de preços
+- `public` — assets, backdrops e exemplos
 
 ## Funcionalidades
 
@@ -65,30 +46,6 @@ npm run test
 - Escolha de fontes, cores, tamanhos e extras com atualização instantânea
 - Estimativa de comprimento LED e preço com margem, IVA e portes
 - Exportação de mockup para PNG (`html-to-image`)
-- Checkout Stripe com recolha de morada
-- Área de cliente e admin (protegida por NextAuth)
-- API para orçamentos, uploads, pedidos e configuração
-- Seed com fontes, cores, backdrops e admin
-
-## Scripts úteis
-
-- `npm run db:push` — sincroniza o schema Prisma
-- `npm run db:seed` — popula dados iniciais
-- `npm run lint` — validação lint (Next.js)
-- `npm run test` — Vitest
-
-## Estrutura de pastas
-
-- `src/app` — rotas App Router
-- `src/components` — componentes partilhados e UI
-- `src/lib` — utilitários, store Zustand, pricing
-- `prisma` — schema e seed
-- `public` — assets, backdrops e mockups
-
-## Notas
-
-- Atualiza `NEXT_PUBLIC_BASE_URL` consoante o ambiente
-- Configura `RESEND_API_KEY` ou `EMAIL_SERVER` para envio de emails
-- Em produção, substitui armazenamento local por UploadThing/S3
+- Armazenamento local automático (zustand + localStorage)
 
 Bom build! ✨
