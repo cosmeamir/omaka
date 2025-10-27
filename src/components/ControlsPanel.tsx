@@ -13,7 +13,6 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { calculatePrice, defaultPricingConfig, extraKeys } from "@/lib/pricing";
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { formatCurrency } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -32,7 +31,6 @@ export function ControlsPanel({
   onBackdropUpload?: (file: File) => Promise<string>;
   onExport?: () => Promise<void>;
 }) {
-  const router = useRouter();
   const { toast } = useToast();
   const state = useBuilderStore();
   const { update } = state;
@@ -59,16 +57,15 @@ export function ControlsPanel({
 
   const handleAddToCart = () => {
     toast({
-      title: "Adicionado ao carrinho",
-      description: `${formatCurrency(Math.round(state.priceTotal), state.currency)} – pronto para checkout`,
+      title: "Design guardado",
+      description: `${formatCurrency(Math.round(state.priceTotal), state.currency)} – encontra o mockup em downloads.`,
     });
-    router.push("/cart");
   };
 
-  const handleQuote = async () => {
+  const handleQuote = () => {
     toast({
       title: "Pedido de orçamento",
-      description: "Enviaremos detalhes por email em instantes.",
+      description: "Partilha o mockup exportado connosco via hello@omakaneon.co.",
     });
   };
 
@@ -135,7 +132,7 @@ export function ControlsPanel({
 
       <div className="grid gap-3">
         <Button size="lg" onClick={handleAddToCart}>
-          Adicionar ao carrinho
+          Guardar design
         </Button>
         <Button size="lg" variant="outline" onClick={handleQuote}>
           Pedir orçamento
